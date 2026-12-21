@@ -16,7 +16,7 @@ public class TrapLibraryMod implements ModInitializer {
     };
 
     @Override
-    public void onInitialize() {
+    public void onInitialize(TrapLibraryItems.initialize();) {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(literal("traplibrary")
                 .executes(context -> {
