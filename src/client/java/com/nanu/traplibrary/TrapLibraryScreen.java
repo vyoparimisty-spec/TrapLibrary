@@ -19,51 +19,26 @@ public class TrapLibraryScreen extends Screen {
     };
 
     private final String[][] details = {
-        {
-            "HIDDEN PISTON DOOR",
-            "Materials: Stone, pistons, redstone",
-            "Difficulty: Medium",
-            "1. Choose a wall for the entrance.",
-            "2. Plan the hidden doorway.",
-            "3. Connect the piston mechanism.",
-            "4. Test the opening and closing."
-        },
-        {
-            "REDSTONE PUZZLE",
-            "Materials: Redstone, repeaters, buttons",
-            "Difficulty: Medium",
-            "1. Build a puzzle room.",
-            "2. Place the control buttons.",
-            "3. Connect the redstone circuit.",
-            "4. Test the puzzle solution."
-        },
-        {
-            "MOB CHALLENGE ROOM",
-            "Materials: Building blocks, lights, signs",
-            "Difficulty: Easy",
-            "1. Build an enclosed arena.",
-            "2. Add marked challenge areas.",
-            "3. Add lighting and an exit.",
-            "4. Test the room in Creative mode."
-        },
-        {
-            "WATER MAZE",
-            "Materials: Water, signs, blocks",
-            "Difficulty: Easy",
-            "1. Create a maze layout.",
-            "2. Add water channels.",
-            "3. Mark the correct route.",
-            "4. Test the paths."
-        },
-        {
-            "SECRET VAULT",
-            "Materials: Blocks, buttons, signs",
-            "Difficulty: Hard",
-            "1. Build a vault room.",
-            "2. Add puzzle clues.",
-            "3. Connect the entrance mechanism.",
-            "4. Test the solution."
-        }
+        {"HIDDEN PISTON DOOR", "Materials: Stone, pistons, redstone",
+         "Difficulty: Medium", "1. Choose an entrance wall.",
+         "2. Plan the doorway.", "3. Connect the mechanism.",
+         "4. Test the opening."},
+        {"REDSTONE PUZZLE", "Materials: Redstone, repeaters, buttons",
+         "Difficulty: Medium", "1. Build a puzzle room.",
+         "2. Place control buttons.", "3. Connect the circuit.",
+         "4. Test the solution."},
+        {"MOB CHALLENGE ROOM", "Materials: Blocks, lights, signs",
+         "Difficulty: Easy", "1. Build an arena.",
+         "2. Add challenge areas.", "3. Add lighting and an exit.",
+         "4. Test the room."},
+        {"WATER MAZE", "Materials: Water, signs, blocks",
+         "Difficulty: Easy", "1. Create a maze layout.",
+         "2. Add water channels.", "3. Mark the route.",
+         "4. Test the paths."},
+        {"SECRET VAULT", "Materials: Blocks, buttons, signs",
+         "Difficulty: Hard", "1. Build a vault room.",
+         "2. Add puzzle clues.", "3. Connect the entrance.",
+         "4. Test the solution."}
     };
 
     public TrapLibraryScreen() {
@@ -75,25 +50,53 @@ public class TrapLibraryScreen extends Screen {
         clearWidgets();
 
         int left = Math.max(12, width / 2 - 210);
-        int top = 65;
 
         for (int i = 0; i < names.length; i++) {
             final int index = i;
 
-            addRenderableWidget(
-                Button.builder(
-                    Component.literal(names[i]),
-                    button -> selected = index
-                ).bounds(left, top + i * 35, 145, 27).build()
-            );
+            addRenderableWidget(Button.builder(
+                Component.literal(names[i]),
+                button -> selected = index
+            ).bounds(left, 75 + i * 35, 145, 27).build());
         }
 
-        addRenderableWidget(
-            Button.builder(
-                Component.literal("Close"),
-                button -> onClose()
-            ).bounds(width - 95, height - 35, 80, 22).build()
-        );
+        addRenderableWidget(Button.builder(
+            Component.literal("Close"),
+            button -> onClose()
+        ).bounds(width - 95, height - 35, 80, 22).build());
+    }
+
+    private void drawSchematic(GuiGraphicsExtractor g, int x, int y) {
+        int cell = 13;
+
+        int[][] blocks = {
+            {0,0,0,0,1,1,0,0,0,0},
+            {0,0,0,1,2,2,1,0,0,0},
+            {0,0,1,2,3,3,2,1,0,0},
+            {0,1,2,3,3,3,3,2,1,0},
+            {1,1,1,1,1,1,1,1,1,1},
+            {0,0,0,0,4,4,0,0,0,0}
+        };
+
+        for (int row = 0; row < blocks.length; row++) {
+            for (int col = 0; col < blocks[row].length; col++) {
+                int color;
+
+                switch (blocks[row][col]) {
+                    case 1: color = 0xFF777777; break;
+                    case 2: color = 0xFF55AAFF; break;
+                    case 3: color = 0xFFCC5555; break;
+                    case 4: color = 0xFF55CC66; break;
+                    default: color = 0xFF263A55;
+                }
+
+                int bx = x + col * cell;
+                int by = y + row * cell;
+
+                g.fill(bx, by, bx + cell - 1,
+                    by + cell - 1, color);
+            }
+        }
     }
 
     @Override
@@ -115,46 +118,25 @@ public class TrapLibraryScreen extends Screen {
         graphics.fill(panelX, panelY, panelX + panelWidth,
             height - 55, 0xFF263A55);
 
-        graphics.centeredText(
-            font,
-            "TRAP LIBRARY 3.0",
-            width / 2,
-            15,
-            0xFF55DDFF
-        );
+        graphics.centeredText(font, "TRAP LIBRARY 3.0",
+            width / 2, 15, 0xFF55DDFF);
 
-        graphics.text(
-            font,
-            "BLUEPRINT CATEGORIES",
-            left,
-            48,
-            0xFFFFFFFF
-        );
-
-        graphics.text(
-            font,
-            details[selected][0],
-            panelX + 12,
-            panelY + 15,
-            0xFF55DDFF
-        );
+        graphics.text(font, "BLUEPRINTS", left, 48, 0xFFFFFFFF);
+        graphics.text(font, details[selected][0],
+            panelX + 10, panelY + 12, 0xFF55DDFF);
 
         for (int i = 1; i < details[selected].length; i++) {
-            graphics.text(
-                font,
-                details[selected][i],
-                panelX + 12,
-                panelY + 42 + (i - 1) * 20,
-                0xFFFFFFFF
-            );
+            graphics.text(font, details[selected][i],
+                panelX + 10, panelY + 32 + (i - 1) * 16,
+                0xFFFFFFFF);
         }
 
-        graphics.text(
-            font,
-            "3D PREVIEW: COMING NEXT",
-            panelX + 12,
-            height - 85,
-            0xFFFFCC66
-        );
+        graphics.text(font, "BLOCK SCHEMATIC",
+            panelX + 10, height - 150, 0xFFFFCC66);
+
+        drawSchematic(graphics, panelX + 10, height - 132);
+
+        graphics.text(font, "Preview: 2D schematic",
+            panelX + 10, height - 42, 0xFF55DDFF);
     }
 }
