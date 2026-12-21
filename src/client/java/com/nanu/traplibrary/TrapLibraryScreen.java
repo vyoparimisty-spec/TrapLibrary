@@ -1,13 +1,70 @@
 
 package com.nanu.traplibrary;
 
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class TrapLibraryScreen extends Screen {
 
-    private String selected = "Welcome to Trap Library";
+    private int selected = 0;
+
+    private final String[] names = {
+        "Hidden Piston Door",
+        "Redstone Puzzle",
+        "Mob Challenge Room",
+        "Water Maze",
+        "Secret Vault"
+    };
+
+    private final String[][] details = {
+        {
+            "HIDDEN PISTON DOOR",
+            "Materials: Stone, pistons, redstone",
+            "Difficulty: Medium",
+            "1. Choose a wall for the entrance.",
+            "2. Plan the hidden doorway.",
+            "3. Connect the piston mechanism.",
+            "4. Test the opening and closing."
+        },
+        {
+            "REDSTONE PUZZLE",
+            "Materials: Redstone, repeaters, buttons",
+            "Difficulty: Medium",
+            "1. Build a puzzle room.",
+            "2. Place the control buttons.",
+            "3. Connect the redstone circuit.",
+            "4. Test the puzzle solution."
+        },
+        {
+            "MOB CHALLENGE ROOM",
+            "Materials: Building blocks, lights, signs",
+            "Difficulty: Easy",
+            "1. Build an enclosed arena.",
+            "2. Add marked challenge areas.",
+            "3. Add lighting and an exit.",
+            "4. Test the room in Creative mode."
+        },
+        {
+            "WATER MAZE",
+            "Materials: Water, signs, blocks",
+            "Difficulty: Easy",
+            "1. Create a maze layout.",
+            "2. Add water channels.",
+            "3. Mark the correct route.",
+            "4. Test the paths."
+        },
+        {
+            "SECRET VAULT",
+            "Materials: Blocks, buttons, signs",
+            "Difficulty: Hard",
+            "1. Build a vault room.",
+            "2. Add puzzle clues.",
+            "3. Connect the entrance mechanism.",
+            "4. Test the solution."
+        }
+    };
 
     public TrapLibraryScreen() {
         super(Component.literal("TRAP LIBRARY"));
@@ -15,55 +72,89 @@ public class TrapLibraryScreen extends Screen {
 
     @Override
     protected void init() {
-        int center = this.width / 2;
-        int y = 55;
+        clearWidgets();
 
-        addRenderableWidget(Button.builder(
-            Component.literal("Hidden Entrances"),
-            button -> selected = "Hidden Entrances\n\nMaterials:\nStone, stairs, redstone\n\nBuild guide:\n1. Choose a suitable wall.\n2. Plan a concealed doorway.\n3. Add a hidden opening mechanism."
-        ).bounds(center - 100, y, 200, 22).build());
+        int left = Math.max(12, width / 2 - 210);
+        int top = 65;
 
-        addRenderableWidget(Button.builder(
-            Component.literal("Redstone Mechanisms"),
-            button -> selected = "Redstone Mechanisms\n\nMaterials:\nRedstone dust, repeaters, blocks\n\nBuild guide:\n1. Place your mechanism.\n2. Connect the redstone circuit.\n3. Test the circuit in Creative mode."
-        ).bounds(center - 100, y + 28, 200, 22).build());
+        for (int i = 0; i < names.length; i++) {
+            final int index = i;
 
-        addRenderableWidget(Button.builder(
-            Component.literal("Mob Challenge Rooms"),
-            button -> selected = "Mob Challenge Rooms\n\nMaterials:\nBuilding blocks, lights, signs\n\nBuild guide:\n1. Build an enclosed arena.\n2. Add clearly marked challenge areas.\n3. Add an exit and lighting."
-        ).bounds(center - 100, y + 56, 200, 22).build());
+            addRenderableWidget(
+                Button.builder(
+                    Component.literal(names[i]),
+                    button -> selected = index
+                ).bounds(left, top + i * 35, 145, 27).build()
+            );
+        }
 
-        addRenderableWidget(Button.builder(
-            Component.literal("Water & Movement"),
-            button -> selected = "Water & Movement Puzzles\n\nMaterials:\nWater, signs, blocks\n\nBuild guide:\n1. Create a water course.\n2. Add different paths.\n3. Test player movement."
-        ).bounds(center - 100, y + 84, 200, 22).build());
-
-        addRenderableWidget(Button.builder(
-            Component.literal("Puzzle Vaults"),
-            button -> selected = "Puzzle Vaults\n\nMaterials:\nBlocks, signs, buttons\n\nBuild guide:\n1. Build a vault room.\n2. Add puzzle clues.\n3. Test the solution."
-        ).bounds(center - 100, y + 112, 200, 22).build());
-
-        addRenderableWidget(Button.builder(
-            Component.literal("Close"),
-            button -> onClose()
-        ).bounds(center - 100, y + 150, 200, 20).build());
+        addRenderableWidget(
+            Button.builder(
+                Component.literal("Close"),
+                button -> onClose()
+            ).bounds(width - 95, height - 35, 80, 22).build()
+        );
     }
 
     @Override
     public void extractRenderState(
-        net.minecraft.client.gui.GuiGraphicsExtractor graphics,
+        GuiGraphicsExtractor graphics,
         int mouseX,
         int mouseY,
         float partialTick
     ) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
+        int left = Math.max(12, width / 2 - 210);
+        int panelX = left + 160;
+        int panelY = 65;
+        int panelWidth = Math.min(260, width - panelX - 12);
+
+        graphics.fill(0, 0, width, height, 0xFF101827);
+        graphics.fill(left - 5, 42, width - 10, height - 45, 0xFF1B2940);
+        graphics.fill(panelX, panelY, panelX + panelWidth,
+            height - 55, 0xFF263A55);
+
         graphics.centeredText(
-            this.font,
-            Component.literal(selected),
-            this.width / 2,
-            20,
+            font,
+            "TRAP LIBRARY 3.0",
+            width / 2,
+            15,
+            0xFF55DDFF
+        );
+
+        graphics.text(
+            font,
+            "BLUEPRINT CATEGORIES",
+            left,
+            48,
             0xFFFFFFFF
+        );
+
+        graphics.text(
+            font,
+            details[selected][0],
+            panelX + 12,
+            panelY + 15,
+            0xFF55DDFF
+        );
+
+        for (int i = 1; i < details[selected].length; i++) {
+            graphics.text(
+                font,
+                details[selected][i],
+                panelX + 12,
+                panelY + 42 + (i - 1) * 20,
+                0xFFFFFFFF
+            );
+        }
+
+        graphics.text(
+            font,
+            "3D PREVIEW: COMING NEXT",
+            panelX + 12,
+            height - 85,
+            0xFFFFCC66
         );
     }
 }
