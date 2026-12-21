@@ -9,8 +9,9 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.nanu.traplibrary.TrapLibraryMod"]
-  },
+  "main": ["com.nanu.traplibrary.TrapLibraryMod"],
+  "client": ["com.nanu.traplibrary.TrapLibraryClient"]
+},
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.2",
