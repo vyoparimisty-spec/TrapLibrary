@@ -1,3 +1,4 @@
+
 package com.nanu.traplibrary;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -12,9 +13,12 @@ public class TrapLibraryClient implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) ->
             dispatcher.register(ClientCommands.literal("trapgui")
                 .executes(context -> {
-                    Minecraft.getInstance().gui.setScreen(
-                        new TrapLibraryScreen()
+                    Minecraft client = Minecraft.getInstance();
+
+                    client.execute(() ->
+                        client.gui.setScreen(new TrapLibraryScreen())
                     );
+
                     return 1;
                 })
             )
