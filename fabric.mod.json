@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "traplibrary",
+  "version": "${version}",
+  "name": "Trap Library",
+  "description": "An in-game searchable catalog of Minecraft trap and puzzle blueprints.",
+  "authors": ["NANU"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.nanu.traplibrary.TrapLibraryMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "fabric-api": "*",
+    "java": ">=25"
+  }
+}
